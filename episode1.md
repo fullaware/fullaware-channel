@@ -35,7 +35,9 @@ sudo sysctl iogpu.wired_limit_mb=18432
 # Testing
 We will use a combination of Python and bash scripts to repeat speed tests against LM Studio API as well as llama.cpp.
 
-Tokens per second is the primary measure but time to first response is also a concern.  
+Tokens per second is the primary measure but time to first response (prompt processing) is also a concern.  
+
+We will be leveraging `llama-bench` for benchmarking LLM inference speeds.
 
 ```
 brew install llama.cpp

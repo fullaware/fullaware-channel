@@ -43,6 +43,8 @@ We're establishing baseline performance metrics for our AI homelab setup. In thi
 
 **Key Talking Points:**
 - MacBook Pro M4 Pro specifications
+- Model Identifier: Mac16,8 (G1FBDLL/A)
+- 500GB SSD Storage
 - 24GB Unified Memory - why this is crucial for LLM inference
 - 12 cores (8 performance, 4 efficiency) - CPU capabilities
 - 16 GPU cores with Metal 3 support
@@ -111,9 +113,9 @@ We're establishing baseline performance metrics for our AI homelab setup. In thi
 - All models fit within our 17GB VRAM constraint
 - Importance of maximum context window for our use case
 - Model breakdown:
-  - qwen/qwen3-14b: Q4 quantization, 8.32GB, 40K context
-  - mlx-community/gpt-oss-20b: MXFP4, 12.10GB, 131K context
-  - mistralai/magistral-small-2509: Q4, 14.12GB, 131K context
+  - qwen/qwen3-14b: Q4 quantization, 8.32GB, 40,960 context
+  - mlx-community/gpt-oss-20b: MXFP4, 12.10GB, 131,072 context
+  - mistralai/magistral-small-2509: Q4, 14.12GB, 131,072 context
 - Why context window matters for AI memory management (future episodes)
 - Trade-offs: Model size vs. context window vs. inference speed
 - We'll test tool usage capabilities for each model (important for production AI applications)
@@ -144,6 +146,7 @@ We're establishing baseline performance metrics for our AI homelab setup. In thi
 
 **Key Talking Points:**
 - Two testing approaches: LM Studio API and llama.cpp
+- Leveraging `llama-bench` for standardized inference speed benchmarking
 - Why both? Different use cases and performance characteristics
 - Primary metric: Tokens per second (throughput)
 - Secondary metric: Time to first token (latency)
