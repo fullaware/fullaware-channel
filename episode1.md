@@ -39,6 +39,15 @@ Tokens per second is the primary measure but time to first response (prompt proc
 
 We will be leveraging `llama-bench` for benchmarking LLM inference speeds.
 
-```
+```bash
 brew install llama.cpp
+```
+
+```bash
+# Provide server on http://127.0.0.1:8080 and set the maximum token size for gpt-oss-20b
+llama-server -hf ggml-org/gpt-oss-20b-GGUF --n-cpu-moe 12 -c 132096 --jinja --no-mmap
+```
+
+```bash
+llama-bench -m ~/Library/Caches/llama.cpp/ggml-org_gpt-oss-20b-GGUF_gpt-oss-20b-mxfp4.gguf -t 1 -fa 1 -b 2048 -ub 2048 -p 2048,8192,16384,32768
 ```

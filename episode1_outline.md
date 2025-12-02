@@ -153,7 +153,7 @@ We're establishing baseline performance metrics for our AI homelab setup. In thi
 - Why these metrics matter for production AI applications
 - Overview of testing scripts (Python and bash)
 - Installing llama.cpp: `brew install llama.cpp`
-- What we'll test: Same prompts across all models, repeated runs for consistency
+- What we'll test: Same prompts across all models, repeated runs for consistency, varying prompt lengths (2k, 8k, 16k, 32k)
 - Testing for tool usage: Each model will be tested for function calling and tool usage capabilities
 - Why tool usage matters: Critical for AI applications that need to interact with external systems (S3, MongoDB, APIs)
 - Preview: Results will be in next episode or later in series
@@ -162,6 +162,8 @@ We're establishing baseline performance metrics for our AI homelab setup. In thi
 - **Camera:** Medium shot of host
 - **Screen Recording:**
   - Terminal showing: `brew install llama.cpp`
+  - Terminal running server: `llama-server -hf ggml-org/gpt-oss-20b-GGUF --n-cpu-moe 12 -c 132096 --jinja --no-mmap`
+  - Terminal running benchmark: `llama-bench -m ~/Library/Caches/llama.cpp/ggml-org_gpt-oss-20b-GGUF_gpt-oss-20b-mxfp4.gguf -t 1 -fa 1 -b 2048 -ub 2048 -p 2048,8192,16384,32768`
   - LM Studio interface (if available)
   - Brief glimpse of testing script structure (code editor)
   - Example tool usage test (function calling demonstration)
